@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Minimal Markdown → .docx for the journal manuscript (headings, bold/italic, tables, lists, figures).
 
-Usage: python3 scripts/md_to_docx.py paper/MANUSCRIPT_JOURNAL.md [out.docx]
+Usage: python3 scripts/md_to_docx.py paper/MANUSCRIPT_JOURNAL.md [out.docx] [--review]
+--review: blank document metadata (double-blind), continuous line numbers, page numbers, 1.5 line spacing.
 A line containing `figures/<name>.png` embeds that image (path relative to the .md file).
 """
 import re
@@ -10,8 +11,9 @@ from pathlib import Path
 
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
+from docx.shared import Cm, Pt, RGBColor
 
 INLINE = re.compile(r"(\*\*[^*]+\*\*|(?<![\w*])\*[^*\s][^*]*?\*(?![\w*])|`[^`]+`)")  # "D*" is not italic
 
@@ -35,10 +37,17 @@ def set_fonts(doc):
     st.font.name = "Times New Roman"
     st.font.size = Pt(11)
     st.element.rPr.rFonts.set(qn("w:eastAsia"), "新細明體")
-    for name in ("Heading 1", "Heading 2", "Heading 3"):
+    for name in ("Title", "Heading 1", "Heading 2", "Heading 3"):
         h = doc.styles[name]
         h.font.name = "Times New Roman"
         h.element.rPr.rFonts.set(qn("w:eastAsia"), "標楷體")
+        h.font.color.rgb = RGBColor(0, 0, 0)
+        rf = h.element.rPr.rFonts
+        for att in ("w:asciiTheme", "w:hAnsiTheme", "w:cstheme", "w:eastAsiaTheme"):
+            rf.attrib.pop(qn(att), None)
+        rf.set(qn("w:ascii"), "Times New Roman"); rf.set(qn("w:hAnsi"), "Times New Roman")
+        if name == "Title":
+            h.font.size = Pt(18); h.font.bold = True
 
 
 def table(doc, rows):
@@ -58,11 +67,33 @@ def table(doc, rows):
     doc.add_paragraph()
 
 
+def review_format(doc):
+    cp = doc.core_properties
+    cp.author = cp.last_modified_by = cp.comments = cp.title = cp.subject = cp.keywords = cp.category = ""
+    doc.styles["Normal"].paragraph_format.line_spacing = 1.5
+    for sec in doc.sections:
+        ln = OxmlElement("w:lnNumType")
+        ln.set(qn("w:countBy"), "1"); ln.set(qn("w:restart"), "continuous")
+        sec._sectPr.append(ln)
+        p = sec.footer.paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        r = p.add_run()
+        for tag, text in (("begin", None), (None, "PAGE"), ("end", None)):
+            if tag:
+                el = OxmlElement("w:fldChar"); el.set(qn("w:fldCharType"), tag)
+            else:
+                el = OxmlElement("w:instrText"); el.set(qn("xml:space"), "preserve"); el.text = text
+            r._r.append(el)
+
+
 def main():
-    src = Path(sys.argv[1])
-    out = Path(sys.argv[2]) if len(sys.argv) > 2 else src.with_suffix(".docx")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    src = Path(args[0])
+    out = Path(args[1]) if len(args) > 1 else src.with_suffix(".docx")
     doc = Document()
     set_fonts(doc)
+    if "--review" in sys.argv:
+        review_format(doc)
     for s in doc.sections:
         s.left_margin = s.right_margin = Cm(2.5)
     lines = src.read_text().splitlines()

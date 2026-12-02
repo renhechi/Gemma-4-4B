@@ -7,3 +7,5 @@ __pycache__/
 *.pyc
 scripts/_*.py
 paper/src/
+paper/*_EN*
+paper/TITLE_PAGE*
