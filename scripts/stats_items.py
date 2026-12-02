@@ -40,8 +40,17 @@ def ppl_test(a, b, rng):
     return est, np.percentile(boots, [2.5, 97.5]), max(p, 1 / B), len(keep)
 
 
+OVERLAP = ROOT / "docs/results/qa_overlap_dfin.json"
+LEAK = set(json.loads(OVERLAP.read_text())["items"]) if OVERLAP.exists() else set()
+
+
+def sel(i, x, qtype):
+    """qtype: None (all) | 'extract' | 'compute' | 'clean' (items whose source statement is not in D_fin train)."""
+    return qtype is None or (qtype == "clean" and i not in LEAK) or x["qtype"] == qtype
+
+
 def mcnemar(a, b, qtype=None):
-    pa = [(x["ok"], y["ok"]) for x, y in zip(a, b) if qtype in (None, x["qtype"])]
+    pa = [(x["ok"], y["ok"]) for i, (x, y) in enumerate(zip(a, b)) if sel(i, x, qtype)]
     b10 = sum(1 for x, y in pa if x and not y)
     b01 = sum(1 for x, y in pa if y and not x)
     p = binomtest(b10, b10 + b01, 0.5).pvalue if b10 + b01 else 1.0
@@ -56,19 +65,19 @@ def main():
                    f"Paired bootstrap over documents (B = {B:,}), exact McNemar; Holm-adjusted within each family.", ""]
     for lang in ("zh", "en"):
         rows = [(a, b, *ppl_test(R[a][lang], R[b][lang], rng)) for a, b in pairs]
-        adj = holm([r[5] for r in rows])
+        adj = holm([r[4] for r in rows])
         md += [f"## PPL {lang} (BOS)", "", "| comparison | ΔPPL | 95% CI | p | p (Holm) | n docs |", "|---|---|---|---|---|---|"]
         for r, pa in zip(rows, adj):
             md.append(f"| {r[0]} vs {r[1]} | {r[2]:+.2%} | [{r[3][0]:+.2%}, {r[3][1]:+.2%}] | {r[4]:.4f} | {pa:.4f} | {r[5]} |")
             out[f"ppl_{lang}_{r[0]}_vs_{r[1]}"] = dict(rel=r[2], ci=list(r[3]), p=r[4], p_holm=pa, n=r[5])
         md.append("")
-    for qt in (None, "extract", "compute"):
+    for qt in (None, "extract", "compute", "clean"):
         rows = [(a, b, *mcnemar(R[a]["qa"], R[b]["qa"], qt)) for a, b in pairs]
         adj = holm([r[4] for r in rows])
-        name = qt or "overall"
+        name = {None: "overall", "clean": f"non-overlapping items (n = {350 - len(LEAK)})"}.get(qt, qt)
         md += [f"## QA {name} (exact McNemar)", "", "| comparison | acc A | acc B | A✓B✗ | A✗B✓ | p | p (Holm) |", "|---|---|---|---|---|---|---|"]
         for r, pa in zip(rows, adj):
-            acc = lambda k: np.mean([x["ok"] for x in R[k]["qa"] if qt in (None, x["qtype"])])
+            acc = lambda k: np.mean([x["ok"] for i, x in enumerate(R[k]["qa"]) if sel(i, x, qt)])
             md.append(f"| {r[0]} vs {r[1]} | {acc(r[0]):.3f} | {acc(r[1]):.3f} | {r[2]} | {r[3]} | {r[4]:.4f} | {pa:.4f} |")
             out[f"qa_{name}_{r[0]}_vs_{r[1]}"] = dict(a_only=r[2], b_only=r[3], p=r[4], p_holm=pa)
         md.append("")
