@@ -73,6 +73,22 @@ AI-Stack(AMD MI300/ROCm/DeepSpeed)軌道**不採用**;E5 僅報告 ASUS GX10 單
 
 D_fin 以 EOS 串接、**無 BOS** 打包,訓練序列皆不以 BOS 開頭。`eval_final.py` 原 PPL 以 `add_special_tokens=False` 計算(無 BOS),對 Gemma base 屬分布外輸入(smoke 10 篇:base zh 67.4 / en 104.8;加 BOS 後 7.27 / 15.7)。若只報無 BOS PPL,會把「學會在無 BOS 下運作」誤計為領域改善(E3 無 BOS 9.62 vs 有 BOS 7.86)。**主指標改為有 BOS 的 PPL**(Gemma 標準用法),無 BOS 列為次要欄位 `ppl_*_nobos`。QA 與專家題的生成經 chat template,本來就含 BOS,不受影響。另:`final_step2500.pt` 無 `layer` 鍵,預設最後一層(-1 = 41)。
 
+## 2h. 最終評估結果(§4.9;2026-11-27 完成)
+
+`docs/results/final_eval.json`;PPL 為 FinKD held-out 各 400 篇,有 BOS 為主指標。
+
+| 模型 | p | PPL zh | PPL en | PPL zh(無 BOS) | PPL en(無 BOS) | QA 350 | 抽取 | 計算 |
+|---|---|---|---|---|---|---|---|---|
+| base | 10,240 | 7.390 | 12.876 | 81.22 | 66.69 | 0.443 | 0.363 | 0.788 |
+| E1 | 10,240 | **7.087** | 3.442 | 9.72 | 4.32 | **0.443** | **0.363** | 0.788 |
+| E2 | 19,871 | 8.150 | 3.390 | 10.21 | 4.13 | 0.429 | 0.345 | 0.788 |
+| E3 | 22,608 | 7.886 | **3.379** | 10.02 | 4.03 | 0.426 | 0.342 | 0.788 |
+
+- zh(有 BOS):只有 E1 優於 base(−4.1%);E2 +10.3%、E3 +6.7% 比 base 差 → Structuring 迴圈加入的高增益 channel 損害一般繁中建模。
+- en held-out 全為 EDGAR 10-K 結構化文字,與 D_fin 中 EDGAR 同模板 → en PPL 大降主要是格式學習,非一般英文能力,論文中需註明。
+- QA:無任何 run 改善;E2/E3 抽取題略降(−0.018/−0.021),計算題不變。QA context 來自 EDGAR/年報,另有 contamination 註記。
+- 專家題:四個模型皆已生成(與 base 0/30 相同);盲評套件 `expert_kit_base_vs_E3/`(依設計)與 `expert_kit_base_vs_E1/`。
+
 ## 3. 實驗矩陣(ED §4.6)
 
 | 實驗 | 指令 | 模組 | 主要輸出 |
