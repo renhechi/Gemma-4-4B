@@ -1,1 +1,6 @@
 Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 955/2076 [00:00<00:00, 9547.66it/s]Loading weights:  92%|█████████▏| 1910/2076 [00:00<00:00, 9085.99it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9245.65it/s]
+base done
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  78%|███████▊  | 1628/2076 [00:00<00:00, 16276.95it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 16011.38it/s]
+[load] runs/E1-full/stop_0.2583Dstar.pt: layer 41 p=10240 dose=0.2583 tokens=406323200
+E1 done
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  40%|████      | 836/2076 [00:00<00:00, 8358.59it/s]Loading weights:  81%|████████  | 1672/2076 [00:00<00:00, 7172.69it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 6979.54it/s]
