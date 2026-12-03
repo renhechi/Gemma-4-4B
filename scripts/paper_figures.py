@@ -62,8 +62,10 @@ def main():
     a.annotate("E3 data v1→v2", (1210, a.get_ylim()[0] + 300), color=INK2, fontsize=7, rotation=90, va="bottom")
     a.annotate("v2→v3", (1610, a.get_ylim()[0] + 300), color=INK2, fontsize=7, rotation=90, va="bottom")
     fig.tight_layout()
-    fig.savefig(FIG / "fig2_structure_dynamics.png", dpi=200, facecolor=BG)
-    shutil.copy(ROOT / "docs" / "results" / "E4_dose_curve.png", FIG / "fig3_dose_response.png")
+    for ext in ("png", "pdf"):
+        fig.savefig(FIG / f"fig2_structure_dynamics.{ext}", dpi=600, facecolor=BG)
+    for ext in ("png", "pdf"):
+        shutil.copy(ROOT / "docs" / "results" / f"E4_dose_curve.{ext}", FIG / f"fig3_dose_response.{ext}")
 
 
 if __name__ == "__main__":

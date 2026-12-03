@@ -184,7 +184,8 @@ def plot(series):
     b.set_title("Per-eval improvement |ΔL_val|", color="#0b0b0b", loc="left")
     b.legend(frameon=False)
     fig.tight_layout()
-    fig.savefig(OUT / "E4_dose_curve.png", dpi=150, facecolor="#fcfcfb")
+    for ext in ("png", "pdf"):
+        fig.savefig(OUT / f"E4_dose_curve.{ext}", dpi=600, facecolor="#fcfcfb")
 
 
 if __name__ == "__main__":

@@ -123,7 +123,7 @@ def main():
             runs(par, ln)
         elif ln.strip():
             fig = re.search(r"figures/[\w.-]+\.png", ln)
-            runs(doc.add_paragraph(), ln)
+            runs(doc.add_paragraph(), re.sub(r"\s*File: figures/[\w.-]+\.png\s*$", "", ln) if fig else ln)
             if fig and (src.parent / fig.group(0)).exists():
                 doc.add_picture(str(src.parent / fig.group(0)), width=Cm(16))
                 doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
