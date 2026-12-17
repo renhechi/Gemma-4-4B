@@ -1,3 +1,7 @@
 Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  44%|████▎     | 906/2076 [00:00<00:00, 9016.11it/s]Loading weights:  88%|████████▊ | 1837/2076 [00:00<00:00, 9186.44it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9316.27it/s]
 Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 1064/2076 [00:00<00:00, 10638.69it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11403.04it/s]
 base tmmlu 0.526880081300813
+base closed {'band_ok': 0.3224, 'band_pm1': 0.694, 'law_ok': 0.3169, 'sanc_jacc': 0.4703, 'n': 366}
+base precedent {'band_ok': 0.5164, 'band_pm1': 0.8852, 'law_ok': 0.7896, 'sanc_jacc': 0.7014, 'n': 366}
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 1124/2076 [00:00<00:00, 11208.48it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11771.97it/s]
+[load] /home/renhe/gemma4_pretrain/runs/E1-full/stop_0.2583Dstar.pt: layer 41 p=10240 dose=0.2583 tokens=406323200
