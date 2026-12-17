@@ -119,7 +119,8 @@ def main():
             for cond in ("closed", "precedent"):
                 rows = [x for x in r["penalty"] if x["cond"] == cond]
                 e[f"penalty_{cond}"] = agg(rows)
-                e[f"penalty_{cond}_aml"] = agg([x for x in rows if x["aml"]])
+                aml = [x for x in rows if x["aml"]]
+                if aml: e[f"penalty_{cond}_aml"] = agg(aml)
     tests = {}
     for name in per:
         if name == "base": continue
