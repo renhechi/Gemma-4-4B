@@ -153,6 +153,17 @@ class Controller:
         self.c = dict(structuring_trigger_count=0, delta_p_plus=0, delta_p_minus=0,
                       rollback_count=0, repair_attempts=0, repair_success=0,
                       isolate_fail=0, nt_rounds=0, nt_fail_total=0, struct_fail_streak=0)
+        # 2026-12-17 reviewer item 2: optional cap on the effective gain of an added channel.
+        # gain proxy = ‖down col‖·‖gate row‖ (new channel: ‖col‖·β); cap = quantile q of the ORIGINAL channels.
+        # Default off (gain_cap_quantile null) → identical to E1/E2/E3-full.
+        q = st.get("gain_cap_quantile")
+        self.gain_cap = None
+        if q:
+            with torch.no_grad():
+                g0 = smlp.down_w.float().norm(dim=0) * smlp.gate_w.float().norm(dim=1)
+                self.gain_cap = float(torch.quantile(g0, q))
+            print(f"[gain-cap] q={q} cap={self.gain_cap:.4g} (orig median {float(g0.median()):.4g})", flush=True)
+        self.c["gain_reject"] = 0
         self.last_round = {}
         self.win_viol_rounds = self.win_unrepaired = 0                   # λ window (since last nt_round)
 
@@ -234,6 +245,9 @@ class Controller:
         col = torch.zeros_like(dev)
         sel = order[:n_fix]
         col[sel] = dev[sel] / a_k
+        if self.gain_cap is not None and float(col.norm()) * beta > self.gain_cap:
+            self.c["gain_reject"] = self.c.get("gain_reject", 0) + 1
+            return None
         return self.smlp.add_channel(gate_row, gate_b, up_row, up_b, col, optimizer), n_fix
 
     # Algo 4: Structuring round
@@ -374,6 +388,8 @@ def main() -> int:
     ap.add_argument("--n-ref", type=int)
     ap.add_argument("--min-stop-steps", type=int, help="test only: early-stop min_steps")
     ap.add_argument("--plateau-delta", type=float, help="test only: plateau ΔL threshold")
+    ap.add_argument("--gain-cap-q", type=float, help="cap added-channel gain at this quantile of original channels (e.g. 0.99)")
+    ap.add_argument("--seed", type=int, help="override run.seed")
     ap.add_argument("--stop-at-step", type=int, default=0, help="stop at this step via the early-stop path (user decision)")
     args = ap.parse_args()
 
@@ -388,6 +404,8 @@ def main() -> int:
     if args.n_ref: cfg["data"]["n_ref_seqs"] = args.n_ref
     if args.min_stop_steps is not None: cfg["early_stop"]["min_steps"] = args.min_stop_steps
     if args.plateau_delta: cfg["plateau"]["delta_threshold"] = args.plateau_delta
+    if args.gain_cap_q: cfg["structuring"]["gain_cap_quantile"] = args.gain_cap_q
+    if args.seed is not None: cfg["run"]["seed"] = args.seed
 
     seed = cfg["run"]["seed"]
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
