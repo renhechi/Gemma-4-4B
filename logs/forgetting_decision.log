@@ -6,3 +6,7 @@ base precedent {'band_ok': 0.5164, 'band_pm1': 0.8852, 'law_ok': 0.7896, 'sanc_j
 Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 1124/2076 [00:00<00:00, 11208.48it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11771.97it/s]
 [load] /home/renhe/gemma4_pretrain/runs/E1-full/stop_0.2583Dstar.pt: layer 41 p=10240 dose=0.2583 tokens=406323200
 E1 tmmlu 0.5260162601626016
+E1 closed {'band_ok': 0.2432, 'band_pm1': 0.5137, 'law_ok': 0.1339, 'sanc_jacc': 0.3997, 'n': 366}
+E1 precedent {'band_ok': 0.5246, 'band_pm1': 0.8607, 'law_ok': 0.7923, 'sanc_jacc': 0.6615, 'n': 366}
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 535/2076 [00:00<00:00, 5345.65it/s]Loading weights:  52%|█████▏    | 1070/2076 [00:00<00:00, 4806.69it/s]Loading weights:  75%|███████▍  | 1555/2076 [00:00<00:00, 4540.12it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 4789.07it/s]
+[load] /home/renhe/gemma4_pretrain/runs/E2-full/stop_0.2583Dstar.pt: layer 41 p=19871 dose=0.2583 tokens=406323200
