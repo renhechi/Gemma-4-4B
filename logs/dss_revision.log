@@ -1,0 +1,3 @@
+[2026-12-17 17:17:25] ### [1/2] TMMLU+ + penalty (base/E1/E2) ###
+[2026-12-17 17:21:08] stopped: penalty labels had fine-extraction errors (55/365); fix + restart
+[2026-12-17 17:23:51] ### [1/2] TMMLU+ + penalty v2 (base/E1/E2) ###
