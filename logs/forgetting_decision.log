@@ -11,3 +11,170 @@ E1 precedent {'band_ok': 0.5246, 'band_pm1': 0.8607, 'law_ok': 0.7923, 'sanc_jac
 Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 535/2076 [00:00<00:00, 5345.65it/s]Loading weights:  52%|█████▏    | 1070/2076 [00:00<00:00, 4806.69it/s]Loading weights:  75%|███████▍  | 1555/2076 [00:00<00:00, 4540.12it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 4789.07it/s]
 [load] /home/renhe/gemma4_pretrain/runs/E2-full/stop_0.2583Dstar.pt: layer 41 p=19871 dose=0.2583 tokens=406323200
 E2 tmmlu 0.5253048780487805
+E2 closed {'band_ok': 0.1503, 'band_pm1': 0.3443, 'law_ok': 0.0628, 'sanc_jacc': 0.3255, 'n': 366}
+E2 precedent {'band_ok': 0.5273, 'band_pm1': 0.8661, 'law_ok': 0.7732, 'sanc_jacc': 0.6613, 'n': 366}
+{
+ "base": {
+  "tmmlu_micro": 0.5269,
+  "tmmlu_macro": 0.5295,
+  "penalty_closed": {
+   "band_ok": 0.3224,
+   "band_pm1": 0.694,
+   "law_ok": 0.3169,
+   "sanc_jacc": 0.4703,
+   "n": 366
+  },
+  "penalty_closed_aml": {
+   "band_ok": 0.3333,
+   "band_pm1": 0.7451,
+   "law_ok": 0.3922,
+   "sanc_jacc": 0.5523,
+   "n": 51
+  },
+  "penalty_precedent": {
+   "band_ok": 0.5164,
+   "band_pm1": 0.8852,
+   "law_ok": 0.7896,
+   "sanc_jacc": 0.7014,
+   "n": 366
+  },
+  "penalty_precedent_aml": {
+   "band_ok": 0.4314,
+   "band_pm1": 0.8627,
+   "law_ok": 0.7647,
+   "sanc_jacc": 0.6895,
+   "n": 51
+  }
+ },
+ "E1": {
+  "tmmlu_micro": 0.526,
+  "tmmlu_macro": 0.5286,
+  "penalty_closed": {
+   "band_ok": 0.2432,
+   "band_pm1": 0.5137,
+   "law_ok": 0.1339,
+   "sanc_jacc": 0.3997,
+   "n": 366
+  },
+  "penalty_closed_aml": {
+   "band_ok": 0.2157,
+   "band_pm1": 0.5098,
+   "law_ok": 0.2157,
+   "sanc_jacc": 0.4065,
+   "n": 51
+  },
+  "penalty_precedent": {
+   "band_ok": 0.5246,
+   "band_pm1": 0.8607,
+   "law_ok": 0.7923,
+   "sanc_jacc": 0.6615,
+   "n": 366
+  },
+  "penalty_precedent_aml": {
+   "band_ok": 0.4314,
+   "band_pm1": 0.8431,
+   "law_ok": 0.7843,
+   "sanc_jacc": 0.6078,
+   "n": 51
+  }
+ },
+ "E2": {
+  "tmmlu_micro": 0.5253,
+  "tmmlu_macro": 0.5282,
+  "penalty_closed": {
+   "band_ok": 0.1503,
+   "band_pm1": 0.3443,
+   "law_ok": 0.0628,
+   "sanc_jacc": 0.3255,
+   "n": 366
+  },
+  "penalty_closed_aml": {
+   "band_ok": 0.1176,
+   "band_pm1": 0.3137,
+   "law_ok": 0.0588,
+   "sanc_jacc": 0.3562,
+   "n": 51
+  },
+  "penalty_precedent": {
+   "band_ok": 0.5273,
+   "band_pm1": 0.8661,
+   "law_ok": 0.7732,
+   "sanc_jacc": 0.6613,
+   "n": 366
+  },
+  "penalty_precedent_aml": {
+   "band_ok": 0.451,
+   "band_pm1": 0.8431,
+   "law_ok": 0.7843,
+   "sanc_jacc": 0.6503,
+   "n": 51
+  }
+ },
+ "mcnemar": {
+  "tmmlu E1 vs base": {
+   "wins": 163,
+   "losses": 180,
+   "p": 0.38766222046519094
+  },
+  "penalty closed band_ok E1 vs base": {
+   "wins": 18,
+   "losses": 47,
+   "p": 0.00042213032347520506
+  },
+  "penalty closed law_ok E1 vs base": {
+   "wins": 12,
+   "losses": 79,
+   "p": 2.989903040017255e-13
+  },
+  "penalty precedent band_ok E1 vs base": {
+   "wins": 12,
+   "losses": 9,
+   "p": 0.6636238098144531
+  },
+  "penalty precedent law_ok E1 vs base": {
+   "wins": 6,
+   "losses": 5,
+   "p": 1.0
+  },
+  "tmmlu E2 vs base": {
+   "wins": 211,
+   "losses": 242,
+   "p": 0.15860508407728013
+  },
+  "penalty closed band_ok E2 vs base": {
+   "wins": 9,
+   "losses": 72,
+   "p": 2.4557438833479224e-13
+  },
+  "penalty closed law_ok E2 vs base": {
+   "wins": 7,
+   "losses": 100,
+   "p": 3.4506368024142167e-22
+  },
+  "penalty precedent band_ok E2 vs base": {
+   "wins": 10,
+   "losses": 6,
+   "p": 0.454498291015625
+  },
+  "penalty precedent law_ok E2 vs base": {
+   "wins": 3,
+   "losses": 9,
+   "p": 0.14599609375
+  },
+  "penalty band_ok base: precedent vs closed": {
+   "wins": 125,
+   "losses": 54,
+   "p": 1.1571263249529589e-07
+  },
+  "penalty band_ok E1: precedent vs closed": {
+   "wins": 147,
+   "losses": 44,
+   "p": 3.633407829649534e-14
+  },
+  "penalty band_ok E2: precedent vs closed": {
+   "wins": 165,
+   "losses": 27,
+   "p": 2.283532995836016e-25
+  }
+ }
+}
