@@ -5,3 +5,4 @@ base closed {'band_ok': 0.3224, 'band_pm1': 0.694, 'law_ok': 0.3169, 'sanc_jacc'
 base precedent {'band_ok': 0.5164, 'band_pm1': 0.8852, 'law_ok': 0.7896, 'sanc_jacc': 0.7014, 'n': 366}
 Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  54%|█████▍    | 1124/2076 [00:00<00:00, 11208.48it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 11771.97it/s]
 [load] /home/renhe/gemma4_pretrain/runs/E1-full/stop_0.2583Dstar.pt: layer 41 p=10240 dose=0.2583 tokens=406323200
+E1 tmmlu 0.5260162601626016
