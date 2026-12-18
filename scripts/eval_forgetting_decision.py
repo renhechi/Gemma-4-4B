@@ -22,7 +22,8 @@ from penalty_eval import prompt_text, parse, score, agg  # noqa: E402
 OUT = ROOT / "docs/results"; ITEMS = OUT / "forgetting_decision_items"; ITEMS.mkdir(parents=True, exist_ok=True)
 TM = ROOT / "data/tmmluplus/data"
 PEN = Path.home() / "thesis_repo/results/penalty_task"
-SPECS = [("base", None), ("E1", "runs/E1-full/stop_0.2583Dstar.pt"), ("E2", "runs/E2-full/stop_0.2583Dstar.pt")]
+SPECS = [("base", None), ("E1", "runs/E1-full/stop_0.2583Dstar.pt"), ("E2", "runs/E2-full/stop_0.2583Dstar.pt"),
+         ("E3", "runs/E3-full/final_step2500.pt")]  # 2026-12-18 使用者同意補 E3(同 Table 10 檢查點)
 
 
 def tmmlu_items(limit):
