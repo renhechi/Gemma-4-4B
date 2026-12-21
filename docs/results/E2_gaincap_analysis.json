@@ -1,0 +1,67 @@
+{
+ "steps_compared": 400,
+ "n_differences": 0,
+ "gain_cap": 1.251,
+ "gain_reject": 0,
+ "run_end": {
+  "experiment": "E2-gaincap",
+  "mode": "E2",
+  "time": 1797824892.44221,
+  "event": "run_end",
+  "step": 400,
+  "stop_reason": "user_stop_at_step_400",
+  "p": 12865,
+  "lam": 0.0,
+  "structuring_trigger_count": 330,
+  "delta_p_plus": 2625,
+  "delta_p_minus": 0,
+  "rollback_count": 4,
+  "repair_attempts": 2629,
+  "repair_success": 2625,
+  "isolate_fail": 0,
+  "nt_rounds": 0,
+  "nt_fail_total": 0,
+  "struct_fail_streak": 0,
+  "gain_reject": 0,
+  "wall_clock_seconds": 277877.6,
+  "peak_alloc_gib": 34.7
+ },
+ "step400": {
+  "L_train": 2.67124,
+  "p": 12865,
+  "grad_norm": 3.2812,
+  "epsilon": 0.005,
+  "lam": 0.0,
+  "batch_violations": 4,
+  "L_val": 2.78802,
+  "violation_count": 56,
+  "acceptability_rate": 0.125,
+  "rollback_count": 4,
+  "delta_p_plus": 2625,
+  "structuring_trigger_count": 330,
+  "delta_L_t": 0.013490334153175354,
+  "generalization_gap": 0.11677
+ },
+ "w_sq_norm_step400": 2729573.6,
+ "orig_gain": {
+  "median": 0.8182,
+  "q99": 1.2539,
+  "max": 2.355
+ },
+ "added_gain": {
+  "n": 2625,
+  "median": 0.1128,
+  "q90": 0.2466,
+  "q99": 0.8361,
+  "max": 5.316,
+  "n_above_cap": 9
+ },
+ "gate_norm_median": {
+  "orig": 0.9903,
+  "added": 6.2323
+ },
+ "down_norm_median": {
+  "orig": 0.816,
+  "added": 0.0193
+ }
+}
