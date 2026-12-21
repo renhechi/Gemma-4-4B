@@ -302,6 +302,107 @@
    "n": 51
   }
  },
+ "E3": {
+  "tmmlu_micro": 0.5246,
+  "tmmlu_macro": 0.5266,
+  "tmmlu_by_subject": {
+   "accounting": 0.3369,
+   "administrative_law": 0.4112,
+   "advance_chemistry": 0.4426,
+   "agriculture": 0.3819,
+   "anti_money_laundering": 0.6489,
+   "auditing": 0.4275,
+   "basic_medical_science": 0.6218,
+   "business_management": 0.7206,
+   "chinese_language_and_literature": 0.4,
+   "clinical_psychology": 0.576,
+   "computer_science": 0.756,
+   "culinary_skills": 0.662,
+   "dentistry": 0.5113,
+   "economics": 0.4846,
+   "education": 0.6471,
+   "education_(profession_level)": 0.4872,
+   "educational_psychology": 0.6901,
+   "engineering_math": 0.3372,
+   "finance_banking": 0.4701,
+   "financial_analysis": 0.4751,
+   "fire_science": 0.438,
+   "general_principles_of_law": 0.4118,
+   "geography_of_taiwan": 0.5769,
+   "human_behavior": 0.6898,
+   "insurance_studies": 0.4278,
+   "introduction_to_law": 0.4872,
+   "jce_humanities": 0.5465,
+   "junior_chemistry": 0.4822,
+   "junior_chinese_exam": 0.7184,
+   "junior_math_exam": 0.4277,
+   "junior_science_exam": 0.601,
+   "junior_social_studies": 0.7115,
+   "linear_algebra": 0.3824,
+   "logic_reasoning": 0.3385,
+   "macroeconomics": 0.448,
+   "management_accounting": 0.436,
+   "marketing_management": 0.8172,
+   "mechanical": 0.6638,
+   "music": 0.4779,
+   "national_protection": 0.63,
+   "nautical_science": 0.418,
+   "occupational_therapy_for_psychological_disorders": 0.655,
+   "official_document_management": 0.4608,
+   "optometry": 0.3956,
+   "organic_chemistry": 0.5922,
+   "pharmacology": 0.528,
+   "pharmacy": 0.3773,
+   "physical_education": 0.523,
+   "physics": 0.5165,
+   "politic_science": 0.6138,
+   "real_estate": 0.4941,
+   "secondary_physics": 0.5577,
+   "statistics_and_machine_learning": 0.6227,
+   "taiwanese_hokkien": 0.3203,
+   "taxation": 0.3315,
+   "technical": 0.6206,
+   "three_principles_of_people": 0.6619,
+   "trade": 0.3802,
+   "traditional_chinese_medicine_clinical_medicine": 0.4549,
+   "trust_practice": 0.4442,
+   "ttqav2": 0.7232,
+   "tve_chinese_language": 0.6688,
+   "tve_design": 0.6695,
+   "tve_mathematics": 0.3176,
+   "tve_natural_sciences": 0.6496,
+   "veterinary_pathology": 0.4664,
+   "veterinary_pharmacology": 0.6152
+  },
+  "penalty_closed": {
+   "band_ok": 0.2923,
+   "band_pm1": 0.5902,
+   "law_ok": 0.2432,
+   "sanc_jacc": 0.4311,
+   "n": 366
+  },
+  "penalty_closed_aml": {
+   "band_ok": 0.2549,
+   "band_pm1": 0.5686,
+   "law_ok": 0.2157,
+   "sanc_jacc": 0.4961,
+   "n": 51
+  },
+  "penalty_precedent": {
+   "band_ok": 0.5137,
+   "band_pm1": 0.8798,
+   "law_ok": 0.8005,
+   "sanc_jacc": 0.6465,
+   "n": 366
+  },
+  "penalty_precedent_aml": {
+   "band_ok": 0.4118,
+   "band_pm1": 0.8627,
+   "law_ok": 0.8039,
+   "sanc_jacc": 0.5948,
+   "n": 51
+  }
+ },
  "mcnemar": {
   "tmmlu E1 vs base": {
    "wins": 163,
@@ -353,6 +454,31 @@
    "losses": 9,
    "p": 0.14599609375
   },
+  "tmmlu E3 vs base": {
+   "wins": 322,
+   "losses": 366,
+   "p": 0.10106862710196635
+  },
+  "penalty closed band_ok E3 vs base": {
+   "wins": 24,
+   "losses": 35,
+   "p": 0.19252645776146274
+  },
+  "penalty closed law_ok E3 vs base": {
+   "wins": 25,
+   "losses": 52,
+   "p": 0.002799053877277624
+  },
+  "penalty precedent band_ok E3 vs base": {
+   "wins": 9,
+   "losses": 10,
+   "p": 1.0
+  },
+  "penalty precedent law_ok E3 vs base": {
+   "wins": 5,
+   "losses": 1,
+   "p": 0.21875
+  },
   "penalty band_ok base: precedent vs closed": {
    "wins": 125,
    "losses": 54,
@@ -367,6 +493,11 @@
    "wins": 165,
    "losses": 27,
    "p": 2.283532995836016e-25
+  },
+  "penalty band_ok E3: precedent vs closed": {
+   "wins": 128,
+   "losses": 47,
+   "p": 7.341755989633933e-10
   }
  }
 }
