@@ -1,0 +1,5 @@
+[skip] base cached
+[skip] E1 cached
+[skip] E2 cached
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 673/2076 [00:00<00:00, 6694.49it/s]Loading weights:  65%|██████▍   | 1343/2076 [00:00<00:00, 4399.20it/s]Loading weights:  95%|█████████▌| 1977/2076 [00:00<00:00, 5088.26it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 5132.60it/s]
+[load] /home/renhe/gemma4_pretrain/runs/E3-full/final_step2500.pt: layer -1 p=22608 dose=None tokens=None

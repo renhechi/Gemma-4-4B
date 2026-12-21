@@ -21,3 +21,7 @@ Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/cs
 [E2-gaincap] step 325/6000 L_tr=2.6971 L_val=2.8306 viol=50/64 p=12266 Δp+=2026 Δp-=0 rb=3 lam=0.00e+00 eps=0.0050 plateau=0 tok/s=413 mem=34.58GiB
 [E2-gaincap] step 350/6000 L_tr=2.8842 L_val=2.8154 viol=46/64 p=12466 Δp+=2226 Δp-=0 rb=3 lam=0.00e+00 eps=0.0050 plateau=0 tok/s=412 mem=34.62GiB
 [E2-gaincap] step 375/6000 L_tr=2.8333 L_val=2.8015 viol=50/64 p=12665 Δp+=2425 Δp-=0 rb=4 lam=0.00e+00 eps=0.0050 plateau=0 tok/s=410 mem=34.66GiB
+[E2-gaincap] step 400/6000 L_tr=2.6712 L_val=2.7880 viol=56/64 p=12865 Δp+=2625 Δp-=0 rb=4 lam=0.00e+00 eps=0.0050 plateau=0 tok/s=408 mem=34.7GiB
+[dose] 0.07 D* checkpoint saved
+[stop] user_stop_at_step_400 at step 400 (0.067 D*)
+[done] E2-gaincap step=400 p=12865 {'structuring_trigger_count': 330, 'delta_p_plus': 2625, 'delta_p_minus': 0, 'rollback_count': 4, 'repair_attempts': 2629, 'repair_success': 2625, 'isolate_fail': 0, 'nt_rounds': 0, 'nt_fail_total': 0, 'struct_fail_streak': 0, 'gain_reject': 0}

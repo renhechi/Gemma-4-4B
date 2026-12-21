@@ -2,3 +2,5 @@
 [2026-12-17 17:21:08] stopped: penalty labels had fine-extraction errors (55/365); fix + restart
 [2026-12-17 17:23:51] ### [1/2] TMMLU+ + penalty v2 (base/E1/E2) ###
 [2026-12-18 06:30:35] ### [2/2] E2-gaincap (q=0.99) → step 400 ###
+[2026-12-21 11:48:23] ### done ###
+[2026-12-21 11:48:30] ### [3] TMMLU+ + penalty: E3 ###
